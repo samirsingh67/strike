@@ -1,4 +1,4 @@
-import { Zap, Code, Trophy, Users, Github, Twitter, Linkedin, Clock, Award, Target, Layers, Sparkles } from "lucide-react";
+import { Zap, Code, Trophy, Users, Github, Twitter, Linkedin, Award, Target, Layers, Sparkles, Palette, Move, Box } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import heroVisual from "@/assets/hero-visual.jpg";
@@ -207,33 +207,80 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Countdown Section */}
+      {/* CSS Power Showcase - Unique Interactive Section */}
       <section className="py-20 relative">
         <div className="container mx-auto px-6">
-          <Card className="relative overflow-hidden bg-gradient-to-r from-primary/10 via-secondary/10 to-accent/10 border-2 border-white/20 p-8 md:p-12">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px]" />
-            <div className="relative z-10 text-center">
-              <Clock className="w-16 h-16 mx-auto mb-6 text-primary animate-pulse" />
-              <h2 className="text-3xl md:text-4xl font-['Poppins'] font-bold mb-4">
-                Submissions Close In
-              </h2>
-              <div className="flex justify-center gap-4 md:gap-8 mb-6">
-                {[
-                  { value: "07", label: "Days" },
-                  { value: "12", label: "Hours" },
-                  { value: "34", label: "Minutes" }
-                ].map((time, index) => (
-                  <div key={index} className="text-center">
-                    <div className="bg-gradient-to-br from-primary to-secondary rounded-xl p-4 md:p-6 min-w-[80px] md:min-w-[100px] shadow-xl">
-                      <div className="text-3xl md:text-5xl font-['Poppins'] font-bold">{time.value}</div>
-                    </div>
-                    <div className="text-sm md:text-base text-muted-foreground mt-2">{time.label}</div>
-                  </div>
-                ))}
-              </div>
-              <p className="text-lg text-muted-foreground">Don't miss your chance to participate!</p>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-['Poppins'] font-bold mb-4">
+              CSS <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">Superpowers</span>
+            </h2>
+            <p className="text-lg text-muted-foreground">See what's possible with pure HTML & CSS</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {/* Interactive Card 1 - 3D Flip */}
+            <div className="perspective-card h-80">
+              <input type="checkbox" id="flip1" className="hidden peer" />
+              <label 
+                htmlFor="flip1"
+                className="block h-full cursor-pointer [transform-style:preserve-3d] transition-transform duration-700 peer-checked:[transform:rotateY(180deg)]"
+              >
+                {/* Front */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 backdrop-blur-sm border border-white/10 rounded-xl p-6 flex flex-col items-center justify-center [backface-visibility:hidden]">
+                  <Box className="w-16 h-16 text-primary mb-4 animate-float" />
+                  <h3 className="text-xl font-['Poppins'] font-bold mb-2">3D Transformations</h3>
+                  <p className="text-sm text-muted-foreground text-center">Click to flip</p>
+                </div>
+                
+                {/* Back */}
+                <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 to-accent/20 backdrop-blur-sm border border-white/10 rounded-xl p-6 flex flex-col items-center justify-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                  <Code className="w-12 h-12 text-secondary mb-3" />
+                  <h4 className="font-['Poppins'] font-semibold mb-2">Pure CSS Magic</h4>
+                  <p className="text-xs text-muted-foreground text-center">Using transform: rotateY() & backface-visibility</p>
+                  <p className="text-xs text-accent mt-2">Click to flip back</p>
+                </div>
+              </label>
             </div>
-          </Card>
+
+            {/* Interactive Card 2 - Gradient Animation */}
+            <div className="relative h-80 rounded-xl overflow-hidden group border border-white/10">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent bg-200% animate-gradient-shift" />
+              <div className="absolute inset-0 bg-background/80 backdrop-blur-sm group-hover:bg-background/40 transition-all duration-500" />
+              <div className="relative h-full flex flex-col items-center justify-center p-6">
+                <Palette className="w-16 h-16 text-accent mb-4" />
+                <h3 className="text-xl font-['Poppins'] font-bold mb-2">Animated Gradients</h3>
+                <p className="text-sm text-muted-foreground text-center mb-4">Hover to reveal</p>
+                <div className="w-full h-2 rounded-full bg-gradient-to-r from-primary via-secondary to-accent bg-200% animate-gradient-shift" />
+              </div>
+            </div>
+
+            {/* Interactive Card 3 - Morphing Shape */}
+            <div className="relative h-80 rounded-xl bg-gradient-to-br from-accent/20 to-primary/20 backdrop-blur-sm border border-white/10 p-6 flex flex-col items-center justify-center overflow-hidden group">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-gradient-to-br from-primary to-secondary rounded-full transition-all duration-1000 group-hover:rounded-none group-hover:rotate-45 group-hover:scale-150 opacity-30" />
+              <Move className="w-16 h-16 text-primary mb-4 relative z-10 group-hover:rotate-180 transition-transform duration-700" />
+              <h3 className="text-xl font-['Poppins'] font-bold mb-2 relative z-10">Shape Morphing</h3>
+              <p className="text-sm text-muted-foreground text-center relative z-10">Hover to transform</p>
+            </div>
+          </div>
+
+          {/* Code Example Banner */}
+          <div className="mt-12 relative overflow-hidden rounded-xl border border-white/10 bg-background-secondary p-8">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px]" />
+            <div className="relative z-10 text-center">
+              <Code className="w-12 h-12 text-primary mx-auto mb-4" />
+              <h3 className="text-2xl font-['Poppins'] font-bold mb-2">
+                All Built with <span className="text-primary">Zero JavaScript</span>
+              </h3>
+              <p className="text-muted-foreground mb-4">
+                3D flips, gradient animations, morphing shapes - all powered by HTML & CSS
+              </p>
+              <div className="inline-block bg-background/80 backdrop-blur-sm rounded-lg px-6 py-3 border border-primary/20">
+                <code className="text-sm text-accent font-mono">
+                  :hover + transform + animation = <span className="text-primary">✨ Magic</span>
+                </code>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
