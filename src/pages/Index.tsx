@@ -1,12 +1,377 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Zap, Code, Trophy, Users, Github, Twitter, Linkedin, Clock, Award, Target, Layers, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import heroVisual from "@/assets/hero-visual.jpg";
+import project1 from "@/assets/project-1.jpg";
+import project2 from "@/assets/project-2.jpg";
+import project3 from "@/assets/project-3.jpg";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-background text-foreground font-['Inter']">
+      {/* Animated Background Elements */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-float-rotate" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] animate-float-rotate" style={{ animationDelay: "-5s" }} />
+        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-accent/10 rounded-full blur-[120px] animate-float" style={{ animationDelay: "-10s" }} />
       </div>
+
+      {/* Header */}
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-white/10">
+        <nav className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Zap className="w-7 h-7 text-primary" />
+              <span className="text-2xl font-['Poppins'] font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                STRIKE
+              </span>
+            </div>
+            
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center gap-8">
+              <a href="#themes" className="relative text-foreground hover:text-primary transition-colors group">
+                Themes
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
+              </a>
+              <a href="#about" className="relative text-foreground hover:text-primary transition-colors group">
+                About
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
+              </a>
+              <a href="#showcase" className="relative text-foreground hover:text-primary transition-colors group">
+                Showcase
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
+              </a>
+              <Button 
+                className="bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity animate-pulse-glow font-semibold"
+                asChild
+              >
+                <a href="#submit">Submit Project</a>
+              </Button>
+            </div>
+
+            {/* Mobile Menu Toggle - CSS Only */}
+            <input type="checkbox" id="menu-toggle" className="hidden peer" />
+            <label 
+              htmlFor="menu-toggle" 
+              className="md:hidden flex flex-col gap-1.5 cursor-pointer z-50"
+            >
+              <span className="w-6 h-0.5 bg-foreground transition-all peer-checked:rotate-45 peer-checked:translate-y-2" />
+              <span className="w-6 h-0.5 bg-foreground transition-all peer-checked:opacity-0" />
+              <span className="w-6 h-0.5 bg-foreground transition-all peer-checked:-rotate-45 peer-checked:-translate-y-2" />
+            </label>
+
+            {/* Mobile Menu */}
+            <div className="hidden peer-checked:flex md:hidden absolute top-full left-0 right-0 flex-col gap-4 p-6 backdrop-blur-xl bg-background/95 border-b border-white/10">
+              <a href="#themes" className="text-lg hover:text-primary transition-colors">Themes</a>
+              <a href="#about" className="text-lg hover:text-primary transition-colors">About</a>
+              <a href="#showcase" className="text-lg hover:text-primary transition-colors">Showcase</a>
+              <Button className="bg-gradient-to-r from-primary to-secondary w-full" asChild>
+                <a href="#submit">Submit Project</a>
+              </Button>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative py-20 md:py-32 overflow-hidden">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div className="animate-fade-in-up">
+              <div className="flex gap-2 mb-6">
+                <span className="px-3 py-1 text-xs font-semibold bg-primary/10 border border-primary/20 rounded-full text-primary">
+                  HTML + CSS Only
+                </span>
+                <span className="px-3 py-1 text-xs font-semibold bg-accent/10 border border-accent/20 rounded-full text-accent">
+                  No JavaScript
+                </span>
+              </div>
+              
+              <h1 className="text-5xl md:text-7xl font-['Poppins'] font-bold mb-6 leading-tight">
+                <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-300% animate-gradient-text bg-clip-text text-transparent">
+                  Build Stunning
+                </span>
+                <br />
+                <span className="text-foreground">Web Experiences</span>
+              </h1>
+              
+              <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
+                Join the ultimate HTML+CSS hackathon. Showcase your creativity, push the boundaries of pure CSS, and win amazing prizes.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button 
+                  size="lg" 
+                  className="bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all text-lg font-semibold animate-pulse-glow"
+                  asChild
+                >
+                  <a href="#submit">Start Building</a>
+                </Button>
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="border-2 border-foreground/20 hover:border-primary hover:text-primary transition-all text-lg"
+                  asChild
+                >
+                  <a href="#about">Learn More</a>
+                </Button>
+              </div>
+            </div>
+
+            <div className="relative animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+              <div className="relative group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-primary via-secondary to-accent rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity" />
+                <img 
+                  src={heroVisual} 
+                  alt="Futuristic coding interface with neon elements"
+                  className="relative rounded-2xl shadow-2xl w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features/Themes Section */}
+      <section id="themes" className="py-20 relative">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-['Poppins'] font-bold mb-4">
+              Hackathon <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Themes</span>
+            </h2>
+            <p className="text-lg text-muted-foreground">Choose your challenge and start creating</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { icon: Layers, title: "Landing Pages", desc: "Create stunning hero sections", color: "primary" },
+              { icon: Sparkles, title: "CSS Animations", desc: "Push animation limits", color: "secondary" },
+              { icon: Target, title: "UI Components", desc: "Build reusable elements", color: "accent" },
+              { icon: Code, title: "Creative Layouts", desc: "Break the grid", color: "primary" }
+            ].map((theme, index) => (
+              <Card 
+                key={index}
+                className="group relative p-6 bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300 hover:-translate-y-2 overflow-hidden"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="relative z-10">
+                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br from-${theme.color} to-${theme.color === 'primary' ? 'secondary' : 'accent'} p-3 mb-4 group-hover:scale-110 transition-transform`}>
+                    <theme.icon className="w-full h-full text-white" />
+                  </div>
+                  <h3 className="text-xl font-['Poppins'] font-semibold mb-2">{theme.title}</h3>
+                  <p className="text-muted-foreground text-sm">{theme.desc}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Showcase Gallery */}
+      <section id="showcase" className="py-20 relative">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-['Poppins'] font-bold mb-4">
+              Featured <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Projects</span>
+            </h2>
+            <p className="text-lg text-muted-foreground">Inspiration from previous winners</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              { img: project1, title: "Neon Dashboard", author: "CodeMaster" },
+              { img: project2, title: "Cyber Portfolio", author: "DesignPro" },
+              { img: project3, title: "Gradient Landing", author: "WebWizard" }
+            ].map((project, index) => (
+              <div 
+                key={index}
+                className="group relative overflow-hidden rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300 hover:-translate-y-2"
+              >
+                <div className="aspect-video overflow-hidden">
+                  <img 
+                    src={project.img} 
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                  <div>
+                    <h3 className="text-xl font-['Poppins'] font-semibold mb-1">{project.title}</h3>
+                    <p className="text-sm text-muted-foreground">by {project.author}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Countdown Section */}
+      <section className="py-20 relative">
+        <div className="container mx-auto px-6">
+          <Card className="relative overflow-hidden bg-gradient-to-r from-primary/10 via-secondary/10 to-accent/10 border-2 border-white/20 p-8 md:p-12">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px]" />
+            <div className="relative z-10 text-center">
+              <Clock className="w-16 h-16 mx-auto mb-6 text-primary animate-pulse" />
+              <h2 className="text-3xl md:text-4xl font-['Poppins'] font-bold mb-4">
+                Submissions Close In
+              </h2>
+              <div className="flex justify-center gap-4 md:gap-8 mb-6">
+                {[
+                  { value: "07", label: "Days" },
+                  { value: "12", label: "Hours" },
+                  { value: "34", label: "Minutes" }
+                ].map((time, index) => (
+                  <div key={index} className="text-center">
+                    <div className="bg-gradient-to-br from-primary to-secondary rounded-xl p-4 md:p-6 min-w-[80px] md:min-w-[100px] shadow-xl">
+                      <div className="text-3xl md:text-5xl font-['Poppins'] font-bold">{time.value}</div>
+                    </div>
+                    <div className="text-sm md:text-base text-muted-foreground mt-2">{time.label}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-lg text-muted-foreground">Don't miss your chance to participate!</p>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+      {/* About/How It Works */}
+      <section id="about" className="py-20 relative">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-['Poppins'] font-bold mb-6">
+                How It <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Works</span>
+              </h2>
+              <p className="text-lg text-muted-foreground mb-8">
+                Simple rules, maximum creativity. Build something amazing with just HTML and CSS.
+              </p>
+
+              <div className="space-y-6">
+                {[
+                  { step: "01", title: "Pick a Theme", desc: "Choose from our exciting categories" },
+                  { step: "02", title: "Build Your Project", desc: "HTML + CSS only - no JavaScript allowed" },
+                  { step: "03", title: "Deploy & Submit", desc: "Host on GitHub Pages and share your link" },
+                  { step: "04", title: "Win Prizes", desc: "Get judged on creativity, design & code quality" }
+                ].map((item, index) => (
+                  <div key={index} className="flex gap-4 group">
+                    <div className="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-['Poppins'] font-bold text-sm group-hover:scale-110 transition-transform">
+                      {item.step}
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-['Poppins'] font-semibold mb-1">{item.title}</h3>
+                      <p className="text-muted-foreground text-sm">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <Card className="p-6 bg-white/5 backdrop-blur-sm border border-white/10">
+                <Trophy className="w-10 h-10 text-primary mb-4" />
+                <h3 className="text-xl font-['Poppins'] font-semibold mb-2">Amazing Prizes</h3>
+                <p className="text-muted-foreground">Win cash prizes, swag, and recognition in the community</p>
+              </Card>
+
+              <Card className="p-6 bg-white/5 backdrop-blur-sm border border-white/10">
+                <Users className="w-10 h-10 text-secondary mb-4" />
+                <h3 className="text-xl font-['Poppins'] font-semibold mb-2">Join the Community</h3>
+                <p className="text-muted-foreground">Connect with designers and developers worldwide</p>
+              </Card>
+
+              <Card className="p-6 bg-white/5 backdrop-blur-sm border border-white/10">
+                <Award className="w-10 h-10 text-accent mb-4" />
+                <h3 className="text-xl font-['Poppins'] font-semibold mb-2">Build Your Portfolio</h3>
+                <p className="text-muted-foreground">Showcase your skills and stand out from the crowd</p>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA/Submit Section */}
+      <section id="submit" className="py-20 relative">
+        <div className="container mx-auto px-6">
+          <Card className="relative overflow-hidden bg-gradient-to-r from-primary via-secondary to-accent p-12 md:p-16 text-center border-0">
+            <div className="absolute inset-0 bg-black/20" />
+            <div className="relative z-10">
+              <h2 className="text-4xl md:text-5xl font-['Poppins'] font-bold mb-4 text-white">
+                Ready to Build Something Amazing?
+              </h2>
+              <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                Submit your project via GitHub repository. Make sure it's deployed and accessible online.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button 
+                  size="lg" 
+                  className="bg-white text-primary hover:bg-white/90 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all"
+                >
+                  <Github className="w-5 h-5 mr-2" />
+                  Submit on GitHub
+                </Button>
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="border-2 border-white text-white hover:bg-white hover:text-primary text-lg font-semibold"
+                >
+                  View Guidelines
+                </Button>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-12 relative">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-3 gap-8 mb-8">
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <Zap className="w-6 h-6 text-primary" />
+                <span className="text-xl font-['Poppins'] font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                  STRIKE
+                </span>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                The ultimate HTML+CSS hackathon for creative developers
+              </p>
+            </div>
+
+            <div>
+              <h4 className="font-['Poppins'] font-semibold mb-4">Quick Links</h4>
+              <ul className="space-y-2 text-sm">
+                <li><a href="#themes" className="text-muted-foreground hover:text-primary transition-colors">Themes</a></li>
+                <li><a href="#about" className="text-muted-foreground hover:text-primary transition-colors">About</a></li>
+                <li><a href="#showcase" className="text-muted-foreground hover:text-primary transition-colors">Showcase</a></li>
+                <li><a href="#submit" className="text-muted-foreground hover:text-primary transition-colors">Submit</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-['Poppins'] font-semibold mb-4">Connect</h4>
+              <div className="flex gap-4">
+                <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group">
+                  <Twitter className="w-5 h-5 text-muted-foreground group-hover:text-white" />
+                </a>
+                <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group">
+                  <Github className="w-5 h-5 text-muted-foreground group-hover:text-white" />
+                </a>
+                <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group">
+                  <Linkedin className="w-5 h-5 text-muted-foreground group-hover:text-white" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-white/10 pt-8 text-center text-sm text-muted-foreground">
+            <p>&copy; 2025 STRIKE Hackathon. Built with ❤️ using HTML & CSS only.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
