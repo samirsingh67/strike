@@ -1,4 +1,4 @@
-import { Zap, Code, Trophy, Users, Github, Twitter, Linkedin, Award, Target, Layers, Sparkles, Palette, Move, Box } from "lucide-react";
+import { Zap, Code, Trophy, Users, Github, Twitter, Linkedin, Award, Target, Layers, Sparkles, Palette, Move, Box, X, Send, Link as LinkIcon, User, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import heroVisual from "@/assets/hero-visual.jpg";
@@ -45,7 +45,7 @@ const Index = () => {
                 className="bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity animate-pulse-glow font-semibold"
                 asChild
               >
-                <a href="#submit">Submit Project</a>
+                <a href="#submit-modal">Submit Project</a>
               </Button>
             </div>
 
@@ -66,7 +66,7 @@ const Index = () => {
               <a href="#about" className="text-lg hover:text-primary transition-colors">About</a>
               <a href="#showcase" className="text-lg hover:text-primary transition-colors">Showcase</a>
               <Button className="bg-gradient-to-r from-primary to-secondary w-full" asChild>
-                <a href="#submit">Submit Project</a>
+                <a href="#submit-modal">Submit Project</a>
               </Button>
             </div>
           </div>
@@ -105,7 +105,7 @@ const Index = () => {
                   className="bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all text-lg font-semibold animate-pulse-glow"
                   asChild
                 >
-                  <a href="#submit">Start Building</a>
+                  <a href="#submit-modal">Start Building</a>
                 </Button>
                 <Button 
                   size="lg" 
@@ -355,9 +355,12 @@ const Index = () => {
                 <Button 
                   size="lg" 
                   className="bg-white text-primary hover:bg-white/90 text-lg font-semibold shadow-xl hover:shadow-2xl transition-all"
+                  asChild
                 >
-                  <Github className="w-5 h-5 mr-2" />
-                  Submit on GitHub
+                  <a href="#submit-modal">
+                    <Github className="w-5 h-5 mr-2" />
+                    Submit on GitHub
+                  </a>
                 </Button>
                 <Button 
                   size="lg" 
@@ -419,6 +422,186 @@ const Index = () => {
           </div>
         </div>
       </footer>
+
+      {/* CSS-Only Submission Form Modal */}
+      <div id="submit-modal" className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] opacity-0 pointer-events-none transition-opacity duration-300 target:opacity-100 target:pointer-events-auto">
+        <div className="min-h-screen flex items-center justify-center p-4">
+          <div className="relative w-full max-w-2xl bg-background-secondary border-2 border-white/20 rounded-2xl shadow-2xl animate-fade-in-up overflow-hidden">
+            {/* Decorative Background */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-[100px]" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary/20 rounded-full blur-[100px]" />
+            
+            {/* Close Button */}
+            <a 
+              href="#" 
+              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-all group"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5 text-muted-foreground group-hover:text-foreground" />
+            </a>
+
+            {/* Modal Content */}
+            <div className="relative z-10 p-8 md:p-12">
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary mb-4">
+                  <Send className="w-8 h-8 text-white" />
+                </div>
+                <h2 className="text-3xl md:text-4xl font-['Poppins'] font-bold mb-2">
+                  Submit Your <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Project</span>
+                </h2>
+                <p className="text-muted-foreground">Share your amazing HTML+CSS creation with us</p>
+              </div>
+
+              <form 
+                action="https://formspree.io/f/YOUR_FORM_ID" 
+                method="POST"
+                className="space-y-6"
+              >
+                {/* Name Field */}
+                <div className="space-y-2">
+                  <label htmlFor="name" className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <User className="w-4 h-4 text-primary" />
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    minLength={2}
+                    maxLength={100}
+                    placeholder="John Doe"
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-muted-foreground/50"
+                  />
+                </div>
+
+                {/* Email Field */}
+                <div className="space-y-2">
+                  <label htmlFor="email" className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <Mail className="w-4 h-4 text-secondary" />
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    maxLength={255}
+                    placeholder="john@example.com"
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all placeholder:text-muted-foreground/50"
+                  />
+                </div>
+
+                {/* GitHub Repo URL */}
+                <div className="space-y-2">
+                  <label htmlFor="repo-url" className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <Github className="w-4 h-4 text-accent" />
+                    GitHub Repository URL
+                  </label>
+                  <input
+                    type="url"
+                    id="repo-url"
+                    name="repo-url"
+                    required
+                    placeholder="https://github.com/username/project"
+                    pattern="https://github\.com/.*"
+                    title="Please enter a valid GitHub repository URL"
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all placeholder:text-muted-foreground/50"
+                  />
+                </div>
+
+                {/* Live Demo URL */}
+                <div className="space-y-2">
+                  <label htmlFor="demo-url" className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <LinkIcon className="w-4 h-4 text-primary" />
+                    Live Demo URL
+                  </label>
+                  <input
+                    type="url"
+                    id="demo-url"
+                    name="demo-url"
+                    required
+                    placeholder="https://yourproject.github.io"
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-muted-foreground/50"
+                  />
+                </div>
+
+                {/* Project Description */}
+                <div className="space-y-2">
+                  <label htmlFor="description" className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <Code className="w-4 h-4 text-secondary" />
+                    Project Description
+                  </label>
+                  <textarea
+                    id="description"
+                    name="description"
+                    required
+                    minLength={20}
+                    maxLength={1000}
+                    rows={4}
+                    placeholder="Tell us about your project, techniques used, and what makes it unique..."
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all resize-none placeholder:text-muted-foreground/50"
+                  />
+                </div>
+
+                {/* Theme Selection */}
+                <div className="space-y-2">
+                  <label htmlFor="theme" className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <Target className="w-4 h-4 text-accent" />
+                    Project Theme
+                  </label>
+                  <select
+                    id="theme"
+                    name="theme"
+                    required
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all cursor-pointer"
+                  >
+                    <option value="" className="bg-background-secondary">Select a theme</option>
+                    <option value="landing-pages" className="bg-background-secondary">Landing Pages</option>
+                    <option value="css-animations" className="bg-background-secondary">CSS Animations</option>
+                    <option value="ui-components" className="bg-background-secondary">UI Components</option>
+                    <option value="creative-layouts" className="bg-background-secondary">Creative Layouts</option>
+                  </select>
+                </div>
+
+                {/* Terms Checkbox */}
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="terms"
+                    name="terms"
+                    required
+                    className="mt-1 w-4 h-4 rounded border-white/20 bg-white/5 accent-primary cursor-pointer"
+                  />
+                  <label htmlFor="terms" className="text-sm text-muted-foreground">
+                    I confirm that my project uses only HTML and CSS (no JavaScript) and is deployed on GitHub Pages or similar platform
+                  </label>
+                </div>
+
+                {/* Submit Button */}
+                <div className="pt-4">
+                  <button
+                    type="submit"
+                    className="w-full px-6 py-4 bg-gradient-to-r from-primary via-secondary to-accent text-white font-['Poppins'] font-semibold text-lg rounded-lg hover:opacity-90 transition-all shadow-xl hover:shadow-2xl relative overflow-hidden group"
+                  >
+                    <span className="relative z-10 flex items-center justify-center gap-2">
+                      <Send className="w-5 h-5" />
+                      Submit Your Project
+                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-accent via-secondary to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </button>
+                </div>
+
+                {/* Help Text */}
+                <p className="text-xs text-center text-muted-foreground">
+                  Need help? Check our{" "}
+                  <a href="#about" className="text-primary hover:underline">submission guidelines</a>
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
