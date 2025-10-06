@@ -407,26 +407,41 @@ const Index = () => {
                 <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group">
                   <Twitter className="w-5 h-5 text-muted-foreground group-hover:text-white" />
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group">
+                <a href="https://github.com/samirsingh67" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group">
                   <Github className="w-5 h-5 text-muted-foreground group-hover:text-white" />
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group">
+                <a href="https://www.linkedin.com/in/samir-singh-240157339?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group">
                   <Linkedin className="w-5 h-5 text-muted-foreground group-hover:text-white" />
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-white/10 pt-8 text-center text-sm text-muted-foreground">
-            <p>&copy; 2025 STRIKE Hackathon. Built with ❤️ using HTML & CSS only.</p>
+          <div className="border-t border-white/10 pt-8">
+            <div className="text-center mb-6">
+              <Button 
+                size="lg" 
+                className="bg-gradient-to-r from-[#0077B5] to-[#00A0DC] hover:opacity-90 transition-all text-white font-semibold shadow-lg hover:shadow-xl"
+                asChild
+              >
+                <a href="https://www.linkedin.com/posts/your-post-url" target="_blank" rel="noopener noreferrer">
+                  <Linkedin className="w-5 h-5 mr-2" />
+                  View on LinkedIn
+                </a>
+              </Button>
+            </div>
+            <p className="text-center text-sm text-muted-foreground">&copy; 2025 STRIKE Hackathon. Built with ❤️ using HTML & CSS only.</p>
           </div>
         </div>
       </footer>
 
       {/* CSS-Only Submission Form Modal */}
       <div id="submit-modal" className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] opacity-0 pointer-events-none transition-opacity duration-300 target:opacity-100 target:pointer-events-auto">
+        {/* Click outside to close */}
+        <a href="#" className="absolute inset-0" aria-label="Close modal" />
+        
         <div className="min-h-screen flex items-center justify-center p-4">
-          <div className="relative w-full max-w-2xl bg-background-secondary border-2 border-white/20 rounded-2xl shadow-2xl animate-fade-in-up overflow-hidden">
+          <div className="relative w-full max-w-2xl bg-background-secondary border-2 border-white/20 rounded-2xl shadow-2xl animate-fade-in-up overflow-hidden" onClick={(e) => e.stopPropagation()}>
             {/* Decorative Background */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-[100px]" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary/20 rounded-full blur-[100px]" />
