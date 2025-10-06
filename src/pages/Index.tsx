@@ -424,7 +424,7 @@ const Index = () => {
                 className="bg-gradient-to-r from-[#0077B5] to-[#00A0DC] hover:opacity-90 transition-all text-white font-semibold shadow-lg hover:shadow-xl"
                 asChild
               >
-                <a href="https://www.linkedin.com/posts/your-post-url" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.linkedin.com/posts/samir-singh-240157339_html-css-webdevelopment-activity-7380996255017086976-s_3G?utm_source=share&utm_medium=member_android&rcm=ACoAAFCdVr4Bf6sqRGIaKJqHGhOpiWqzf-6cWjg" target="_blank" rel="noopener noreferrer">
                   <Linkedin className="w-5 h-5 mr-2" />
                   View on LinkedIn
                 </a>
